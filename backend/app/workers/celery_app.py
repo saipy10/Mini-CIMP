@@ -7,7 +7,7 @@ settings = get_settings()
 celery_app = Celery(
     "minicimp",
     broker=settings.REDIS_URL,
-    backend=settings.REDIS_URL,
+    backend=None if settings.CELERY_TASK_ALWAYS_EAGER else settings.REDIS_URL,
     include=["app.workers.tasks"],
 )
 
@@ -21,5 +21,12 @@ celery_app.conf.update(
     worker_prefetch_multiplier=1,
     task_always_eager=settings.CELERY_TASK_ALWAYS_EAGER,
     broker_connection_retry_on_startup=False,
-    broker_transport_options={"socket_connect_timeout": 1, "socket_timeout": 1},
+    broker_transport_options={
+        "max_retries": 1,
+        "socket_connect_timeout": 1,
+        "socket_timeout": 1,
+    },
+    result_backend_transport_options={
+        "retry_policy": {"max_retries": 1},
+    },
 )
