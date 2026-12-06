@@ -1,3 +1,5 @@
+const DEFAULT_RENDER_BACKEND = "https://mini-cimp-backend.onrender.com/api/v1";
+
 function resolveApiBase() {
   const raw = (
     import.meta.env.VITE_API_BASE_URL ||
@@ -7,10 +9,16 @@ function resolveApiBase() {
     .trim()
     .replace(/\/+$/, "");
 
-  if (!raw) {
-    return "/api/v1";
+  if (raw) {
+    return raw.endsWith("/api/v1") ? raw : `${raw}/api/v1`;
   }
-  return raw.endsWith("/api/v1") ? raw : `${raw}/api/v1`;
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname === "mini-cimp.onrender.com"
+  ) {
+    return DEFAULT_RENDER_BACKEND;
+  }
+  return "/api/v1";
 }
 
 export const API_BASE = resolveApiBase();
