@@ -1,0 +1,69 @@
+:root {
+  /* Core Palette — dashboard.internetcomputer.org Design.md */
+  --color-action: #0073f5;
+  --color-action-soft: #66aeff;
+  --color-action-secondary: #9e9eff;
+  --color-canvas: #000000;
+  --color-surface-strong: #161616;
+  --color-surface-card: #1c1c1c;
+  --color-border: #2b2b2b;
+  --color-border-strong: #333333;
+  --color-text: #ffffff;
+  --color-text-muted: #a3a3a3;
+  --color-danger: #ff0000;
+
+  /* Derived flat surface / semantic tints (no glossy gradients or soft drop shadows) */
+  --color-surface-hover: #222222;
+  --color-action-tint: rgba(0, 115, 245, 0.14);
+  --color-action-soft-tint: rgba(102, 174, 255, 0.14);
+  --color-chip-tint: rgba(158, 158, 255, 0.14);
+  --color-danger-tint: rgba(255, 0, 0, 0.14);
+
+  /* Typography Families */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-micro: 'Roboto', 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Typography Scale */
+  --type-display-size: clamp(2.25rem, 3.8vw, 3.5rem);
+  --type-display-weight: 450;
+  --type-display-leading: 1.1;
+  --type-display-tracking: -0.02em;
+
+  --type-card-title-size: 1.25rem;
+  --type-card-title-weight: 450;
+  --type-card-title-leading: 1.25;
+  --type-card-title-tracking: -0.01em;
+
+  --type-body-size: 1rem;
+  --type-body-weight: 400;
+  --type-body-leading: 1.5;
+
+  --type-label-size: 0.875rem;
+  --type-label-weight: 450;
+  --type-label-leading: 1.43;
+
+  --type-meta-size: 0.625rem;
+  --type-meta-weight: 500;
+  --type-meta-leading: 1.4;
+
+  --type-micro-size: 0.75rem;
+  --type-micro-weight: 400;
+  --type-micro-leading: 1.2;
+
+  /* Spacing & Radii */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 9999px;
+
+  --container-max: 1360px;
+}
