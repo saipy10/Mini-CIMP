@@ -14,6 +14,10 @@ settings = get_settings()
 
 connect_args = {"connect_timeout": 10} if settings.DATABASE_URL.startswith("postgresql") else {}
 
+connect_args = (
+    {"connect_timeout": 10} if settings.DATABASE_URL.startswith("postgresql") else {}
+)
+
 engine = create_engine(
     settings.DATABASE_URL,
     pool_size=settings.DB_POOL_SIZE,
