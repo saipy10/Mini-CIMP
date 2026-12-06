@@ -1,0 +1,44 @@
+databases:
+  - name: mini-cimp-db
+    plan: free
+    databaseName: forgecloud
+    user: forgecloud
+
+services:
+  - type: web
+    name: mini-cimp-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mini-cimp-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: CELERY_TASK_ALWAYS_EAGER
+        value: "true"
+
+  - type: web
+    name: mini-cimp-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: mini-cimp-backend
+          envVarKey: RENDER_EXTERNAL_URL

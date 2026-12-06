@@ -8,7 +8,12 @@ from app.models.user import User
 
 def get_redis_client() -> redis.Redis:
     settings = get_settings()
-    return redis.Redis.from_url(settings.REDIS_URL, decode_responses=True)
+    return redis.Redis.from_url(
+        settings.REDIS_URL,
+        decode_responses=True,
+        socket_connect_timeout=1,
+        socket_timeout=1,
+    )
 
 
 def check_rate_limit(

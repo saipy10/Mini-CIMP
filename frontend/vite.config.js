@@ -25,7 +25,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: "../backend/app/static",
+    outDir: process.env.VITE_OUT_DIR || "dist",
     emptyOutDir: true,
   },
 });

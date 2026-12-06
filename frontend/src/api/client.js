@@ -1,4 +1,28 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+function resolveApiBase() {
+  const raw = (
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_API_URL ||
+    ""
+  )
+    .trim()
+    .replace(/\/+$/, "");
+
+  if (!raw) {
+    return "/api/v1";
+  }
+  return raw.endsWith("/api/v1") ? raw : `${raw}/api/v1`;
+}
+
+export const API_BASE = resolveApiBase();
+export const BACKEND_ORIGIN = API_BASE.startsWith("http")
+  ? API_BASE.replace(/\/api\/v1$/, "")
+  : "";
+
+export function backendUrl(path) {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${BACKEND_ORIGIN}${normalized}`;
+}
+
 const TOKEN_KEY = "minicimp_token";
 const EMAIL_KEY = "minicimp_user_email";
 
@@ -33,10 +57,17 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers,
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    const err = new Error("Unable to reach control plane API.");
+    err.status = 0;
+    throw err;
+  }
 
   const payload = await response.json().catch(() => ({}));
 

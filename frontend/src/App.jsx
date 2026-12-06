@@ -180,6 +180,14 @@ export default function App() {
   }, [isAuthenticated, refreshHealthAndPlans, refreshLiveControlPlane]);
 
   useEffect(() => {
+    if (healthState.status !== "offline") return undefined;
+    const retryTimer = setInterval(() => {
+      refreshHealthAndPlans();
+    }, 10000);
+    return () => clearInterval(retryTimer);
+  }, [healthState.status, refreshHealthAndPlans]);
+
+  useEffect(() => {
     if (!isAuthenticated) return undefined;
     const timer = setInterval(() => {
       refreshLiveControlPlane();

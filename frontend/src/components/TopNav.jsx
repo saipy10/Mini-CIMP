@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Search, ExternalLink, LogOut, UserCheck, ShieldAlert } from "lucide-react";
+import { backendUrl } from "../api/client";
 import { BrandMark } from "./Icons";
 
 const NAV_ITEMS = [
@@ -105,7 +106,7 @@ export default function TopNav({
           </div>
 
           <a
-            href="/docs"
+            href={backendUrl("/docs")}
             target="_blank"
             rel="noreferrer"
             className="utility-btn"

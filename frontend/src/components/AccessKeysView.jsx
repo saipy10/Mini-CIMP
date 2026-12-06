@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Copy, Check, KeyRound, ExternalLink } from "lucide-react";
+import { backendUrl } from "../api/client";
 import { InfoMarker } from "./Icons";
 
 export default function AccessKeysView({
@@ -107,11 +108,11 @@ export default function AccessKeysView({
               </div>
             </div>
             <div style={{ display: "flex", gap: 8 }}>
-              <a href="/metrics" target="_blank" rel="noreferrer" className="utility-btn">
+              <a href={backendUrl("/metrics")} target="_blank" rel="noreferrer" className="utility-btn">
                 <span>Prometheus</span>
                 <ExternalLink size={12} />
               </a>
-              <a href="/redoc" target="_blank" rel="noreferrer" className="utility-btn">
+              <a href={backendUrl("/redoc")} target="_blank" rel="noreferrer" className="utility-btn">
                 <span>ReDoc</span>
                 <ExternalLink size={12} />
               </a>

@@ -39,12 +39,6 @@ def create_app() -> FastAPI:
         docs_url="/docs",
         redoc_url="/redoc",
     )
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
 
     @app.middleware("http")
     async def observability_middleware(request: Request, call_next) -> Response:
@@ -66,6 +60,16 @@ def create_app() -> FastAPI:
             return response
         finally:
             request_id_ctx.reset(token)
+
+    cors_origins = settings.cors_origins_list
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cors_origins,
+        allow_credentials=cors_origins != ["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+        expose_headers=["X-Request-ID"],
+    )
 
     static_dir = Path(__file__).resolve().parent / "static"
     assets_dir = static_dir / "assets"

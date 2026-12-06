@@ -19,4 +19,7 @@ celery_app.conf.update(
     enable_utc=True,
     task_acks_late=True,
     worker_prefetch_multiplier=1,
+    task_always_eager=settings.CELERY_TASK_ALWAYS_EAGER,
+    broker_connection_retry_on_startup=False,
+    broker_transport_options={"socket_connect_timeout": 1, "socket_timeout": 1},
 )

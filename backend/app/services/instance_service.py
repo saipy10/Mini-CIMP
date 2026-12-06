@@ -1,6 +1,10 @@
+import logging
+import threading
 import uuid
 
 from fastapi import HTTPException, status
+from kombu.exceptions import KombuError
+from redis.exceptions import RedisError
 from sqlalchemy.orm import Session
 
 from app.core.lifecycle import InvalidStateTransitionError
@@ -22,6 +26,8 @@ from app.workers.tasks import (
     start_instance_task,
     stop_instance_task,
 )
+
+logger = logging.getLogger(__name__)
 
 _OPERATION_TASK_MAP = {
     JobOperation.START: start_instance_task,
@@ -80,7 +86,7 @@ class InstanceService:
         self.db.commit()
         self.db.refresh(instance)
         self.db.refresh(job)
-        provision_instance_task.delay(str(instance.id), str(job.id))
+        self._dispatch_task(provision_instance_task, instance.id, job.id)
         return instance, job
 
     def list_instances(
@@ -153,7 +159,25 @@ class InstanceService:
         self.db.refresh(instance)
         self.db.refresh(job)
         task = _OPERATION_TASK_MAP[operation]
-        task.delay(str(instance.id), str(job.id))
+        self._dispatch_task(task, instance.id, job.id)
         return instance, job
+
+    def _dispatch_task(self, task, instance_id: uuid.UUID, job_id: uuid.UUID) -> None:
+        """Dispatch lifecycle task to Celery, falling back to an async thread if broker is down."""
+        args = (str(instance_id), str(job_id))
+        try:
+            task.delay(*args)
+        except (KombuError, RedisError, ConnectionError, OSError) as exc:
+            logger.warning(
+                "Celery broker unavailable (%s); running %s in background thread",
+                exc,
+                getattr(task, "name", "task"),
+            )
+            thread = threading.Thread(
+                target=task.apply,
+                kwargs={"args": args},
+                daemon=True,
+            )
+            thread.start()
 
     # end request_lifecycle_action

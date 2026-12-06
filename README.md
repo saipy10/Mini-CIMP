@@ -46,8 +46,11 @@ cd backend && pytest -v
 # Run frontend dev server (proxies /api -> http://127.0.0.1:8000)
 cd frontend && npm run dev
 
-# Build frontend into backend/app/static
+# Build frontend static bundle into frontend/dist (for standalone static hosting)
 cd frontend && npm run build
+
+# Build frontend into backend/app/static (for same-origin serving by FastAPI)
+cd frontend && npm run build:backend
 
 # Run Locust load tests (against running stack)
 locust -f backend/locust/locustfile.py --headless -u 50 -r 5 -t 1m --host http://localhost:8000
