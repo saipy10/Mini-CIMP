@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 export function BrandMark() {
   return (
@@ -76,10 +77,42 @@ export function FlagIcon({ code, label }) {
 
 export function InfoMarker({ label, description }) {
   const [open, setOpen] = useState(false);
+  const [coords, setCoords] = useState(null);
+  const btnRef = useRef(null);
+
+  useEffect(() => {
+    if (!open || !btnRef.current) return;
+
+    const updatePosition = () => {
+      if (!btnRef.current) return;
+      const rect = btnRef.current.getBoundingClientRect();
+      const width = 220;
+      const margin = 8;
+      const left = Math.min(
+        Math.max(rect.left + rect.width / 2, width / 2 + margin),
+        window.innerWidth - width / 2 - margin
+      );
+      const showBelow = rect.top < 110;
+      setCoords({
+        left,
+        top: showBelow ? rect.bottom + 8 : rect.top - 8,
+        showBelow,
+      });
+    };
+
+    updatePosition();
+    window.addEventListener("scroll", updatePosition, true);
+    window.addEventListener("resize", updatePosition);
+    return () => {
+      window.removeEventListener("scroll", updatePosition, true);
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, [open]);
 
   return (
     <span style={{ position: "relative", display: "inline-flex", alignItems: "center" }}>
       <button
+        ref={btnRef}
         type="button"
         className="info-marker"
         aria-label={label}
@@ -91,32 +124,36 @@ export function InfoMarker({ label, description }) {
       >
         i
       </button>
-      {open && (
-        <span
-          role="tooltip"
-          style={{
-            position: "absolute",
-            bottom: "calc(100% + 8px)",
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: "220px",
-            padding: "8px 10px",
-            backgroundColor: "#161616",
-            border: "1px solid #333333",
-            borderRadius: "6px",
-            color: "#FFFFFF",
-            fontSize: "12px",
-            lineHeight: "1.4",
-            fontWeight: 400,
-            textTransform: "none",
-            whiteSpace: "normal",
-            zIndex: 50,
-            pointerEvents: "none",
-          }}
-        >
-          {description}
-        </span>
-      )}
+      {open &&
+        coords &&
+        createPortal(
+          <span
+            role="tooltip"
+            style={{
+              position: "fixed",
+              top: coords.top,
+              left: coords.left,
+              transform: coords.showBelow ? "translate(-50%, 0)" : "translate(-50%, -100%)",
+              width: "220px",
+              padding: "8px 10px",
+              backgroundColor: "#161616",
+              border: "1px solid #333333",
+              borderRadius: "6px",
+              color: "#FFFFFF",
+              fontSize: "12px",
+              lineHeight: "1.4",
+              fontWeight: 400,
+              textTransform: "none",
+              whiteSpace: "normal",
+              zIndex: 1000,
+              pointerEvents: "none",
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.45)",
+            }}
+          >
+            {description}
+          </span>,
+          document.body
+        )}
     </span>
   );
 }
