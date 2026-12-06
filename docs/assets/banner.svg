@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" fill="none">
+  <defs>
+    <radialGradient id="bgGlowRight" cx="84%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#0073F5" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bgGlowLeft" cx="14%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#9E9EFF" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0073F5" stop-opacity="0.60" />
+      <stop offset="100%" stop-color="#0073F5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="panelBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12141B" />
+      <stop offset="100%" stop-color="#0B0C10" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="360" rx="14" fill="#000000" />
+  <rect width="1280" height="360" rx="14" fill="url(#grid)" />
+  <rect width="1280" height="360" rx="14" fill="url(#bgGlowRight)" />
+  <rect width="1280" height="360" rx="14" fill="url(#bgGlowLeft)" />
+  <rect x="0.5" y="0.5" width="1279" height="359" rx="13.5" stroke="#262626" />
+
+  <!-- Left Column: Brand & Copy -->
+  <g transform="translate(56, 48)">
+    <!-- Kicker Pill -->
+    <rect x="0" y="0" width="268" height="28" rx="14" fill="#141414" stroke="#2B2B2B" />
+    <circle cx="16" cy="14" r="3.5" fill="#0073F5" />
+    <text x="28" y="18" fill="#66AEFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.1">CLOUD CONTROL PLANE</text>
+
+    <!-- BrandMark + Title -->
+    <g transform="translate(0, 48)">
+      <rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="#161616" stroke="#2B2B2B" stroke-width="1.5" />
+      <path d="M14.4 24C14.4 19.8 17.6 16.8 21.4 16.8C24.4 16.8 26.6 18.8 28.6 22L30.2 24.6C31.8 27.2 33.4 28.6 35.4 28.6C37.8 28.6 39.6 26.8 39.6 24C39.6 21.2 37.8 19.4 35.4 19.4C33.4 19.4 31.8 20.8 30.2 23.4" stroke="#0073F5" stroke-width="3.2" stroke-linecap="round" />
+      <circle cx="17" cy="24" r="4.4" stroke="#FFFFFF" stroke-width="3" />
+
+      <text x="64" y="39" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="48" font-weight="600" letter-spacing="-1.2">Mini CIMP</text>
+    </g>
+
+    <!-- Subtitle -->
+    <text x="0" y="132" fill="#E5E5E5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="500" letter-spacing="-0.2">Mini Cloud Infrastructure Management Platform</text>
+
+    <!-- Description -->
+    <text x="0" y="166" fill="#A3A3A3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="400">
+      <tspan x="0" dy="0">Provision virtual compute instances, orchestrate deterministic lifecycle</tspan>
+      <tspan x="0" dy="22">transitions, and monitor multi-region capacity from one control plane.</tspan>
+    </text>
+
+    <!-- Feature Chips (Zero Tech Stack) -->
+    <g transform="translate(0, 224)">
+      <rect x="0" y="0" width="148" height="30" rx="6" fill="#161616" stroke="#2B2B2B" />
+      <circle cx="14" cy="15" r="3" fill="#0073F5" />
+      <text x="24" y="19" fill="#D4D4D4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500">VM Lifecycle Engine</text>
+
+      <rect x="158" y="0" width="122" height="30" rx="6" fill="#161616" stroke="#2B2B2B" />
+      <circle cx="172" cy="15" r="3" fill="#9E9EFF" />
+      <text x="182" y="19" fill="#D4D4D4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500">Regional Mesh</text>
+
+      <rect x="290" y="0" width="172" height="30" rx="6" fill="#161616" stroke="#2B2B2B" />
+      <circle cx="304" cy="15" r="3" fill="#0073F5" />
+      <text x="314" y="19" fill="#D4D4D4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500">Idempotent Provisioning</text>
+
+      <rect x="472" y="0" width="156" height="30" rx="6" fill="#161616" stroke="#2B2B2B" />
+      <circle cx="486" cy="15" r="3" fill="#9E9EFF" />
+      <text x="496" y="19" fill="#D4D4D4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500">Quotas &amp; Access Keys</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Availability Mesh Panel -->
+  <g transform="translate(744, 42)">
+    <rect x="0" y="0" width="480" height="276" rx="12" fill="url(#panelBg)" stroke="#262A34" />
+
+    <!-- Header -->
+    <circle cx="22" cy="24" r="3.5" fill="#0073F5" />
+    <text x="34" y="28" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500">Availability Mesh</text>
+    <text x="460" y="28" text-anchor="end" fill="#8C8C8C" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" letter-spacing="0.8">5 ZONES · GLOBAL CONTROL</text>
+
+    <!-- Map Viewport -->
+    <g transform="translate(16, 44) scale(0.465, 0.39)">
+      <line x1="60" y1="90" x2="900" y2="90" stroke="#181C24" stroke-width="1.5" />
+      <line x1="60" y1="165" x2="900" y2="165" stroke="#181C24" stroke-width="1.5" />
+      <line x1="60" y1="240" x2="900" y2="240" stroke="#181C24" stroke-width="1.5" />
+      <line x1="60" y1="315" x2="900" y2="315" stroke="#181C24" stroke-width="1.5" />
+      <ellipse cx="480" cy="205" rx="420" ry="182" fill="none" stroke="#222834" stroke-width="2" />
+
+      <!-- Continents -->
+      <path d="M120,88 L178,72 L252,78 L286,108 L296,138 L272,174 L244,196 L224,224 L196,216 L176,184 L138,158 L112,124 Z" fill="#131926" stroke="#1F2C44" stroke-width="2" />
+      <path d="M244,234 L288,242 L322,276 L310,334 L282,386 L264,394 L250,352 L246,294 L236,260 Z" fill="#131926" stroke="#1F2C44" stroke-width="2" />
+      <path d="M442,88 L508,74 L548,92 L544,132 L516,148 L478,152 L448,138 L438,112 Z" fill="#131926" stroke="#1F2C44" stroke-width="2" />
+      <path d="M448,168 L516,162 L564,194 L580,248 L554,316 L516,356 L488,334 L472,274 L444,228 L436,192 Z" fill="#131926" stroke="#1F2C44" stroke-width="2" />
+      <path d="M552,78 L674,64 L794,84 L858,128 L844,174 L796,204 L742,218 L692,226 L652,202 L592,188 L556,154 Z" fill="#131926" stroke="#1F2C44" stroke-width="2" />
+      <path d="M768,284 L842,278 L874,318 L852,360 L792,358 L758,324 Z" fill="#131926" stroke="#1F2C44" stroke-width="2" />
+
+      <!-- Backbone Links -->
+      <path d="M258,152 Q360,88 462,118" fill="none" stroke="#0073F5" stroke-width="3" stroke-opacity="0.75" />
+      <path d="M462,118 Q575,112 678,196" fill="none" stroke="#66AEFF" stroke-width="3" stroke-opacity="0.75" />
+      <path d="M258,152 Q465,68 678,196" fill="none" stroke="#9E9EFF" stroke-width="2.4" stroke-dasharray="8 8" stroke-opacity="0.55" />
+      <path d="M678,196 Q755,155 828,158" fill="none" stroke="#0073F5" stroke-width="2.6" stroke-opacity="0.7" />
+
+      <!-- Nodes -->
+      <circle cx="258" cy="152" r="34" fill="url(#nodeGlow)" />
+      <circle cx="258" cy="152" r="9" fill="#0073F5" stroke="#FFFFFF" stroke-width="2.5" />
+      <text x="258" y="192" text-anchor="middle" fill="#A3A3A3" font-size="22" font-family="Inter, sans-serif">us-east</text>
+
+      <circle cx="462" cy="118" r="32" fill="url(#nodeGlow)" />
+      <circle cx="462" cy="118" r="9" fill="#66AEFF" stroke="#FFFFFF" stroke-width="2.5" />
+      <text x="462" y="92" text-anchor="middle" fill="#A3A3A3" font-size="22" font-family="Inter, sans-serif">eu-west</text>
+
+      <circle cx="678" cy="196" r="38" fill="url(#nodeGlow)" />
+      <circle cx="678" cy="196" r="10" fill="#0073F5" stroke="#FFFFFF" stroke-width="2.5" />
+      <text x="678" y="238" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="600" font-family="Inter, sans-serif">ap-south</text>
+
+      <circle cx="828" cy="158" r="28" fill="url(#nodeGlow)" />
+      <circle cx="828" cy="158" r="8" fill="#9E9EFF" stroke="#FFFFFF" stroke-width="2" />
+      <text x="828" y="132" text-anchor="middle" fill="#A3A3A3" font-size="22" font-family="Inter, sans-serif">ap-northeast</text>
+    </g>
+
+    <!-- Footer Stats -->
+    <line x1="16" y1="210" x2="464" y2="210" stroke="#1F222B" />
+    <g transform="translate(16, 220)">
+      <rect x="0" y="0" width="142" height="44" rx="6" fill="#14161E" stroke="#1F232C" />
+      <text x="10" y="16" fill="#8C8C8C" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6">LIFECYCLE</text>
+      <text x="10" y="34" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">State <tspan fill="#66AEFF">Verified</tspan></text>
+
+      <rect x="153" y="0" width="142" height="44" rx="6" fill="#14161E" stroke="#1F232C" />
+      <text x="163" y="16" fill="#8C8C8C" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6">SECURITY</text>
+      <text x="163" y="34" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">Auth &amp; <tspan fill="#66AEFF">API Keys</tspan></text>
+
+      <rect x="306" y="0" width="142" height="44" rx="6" fill="#14161E" stroke="#1F232C" />
+      <text x="316" y="16" fill="#8C8C8C" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6">TELEMETRY</text>
+      <text x="316" y="34" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">Live <tspan fill="#66AEFF">Metrics</tspan></text>
+    </g>
+  </g>
+</svg>

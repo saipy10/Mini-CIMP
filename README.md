@@ -1,6 +1,20 @@
+![Mini CIMP Banner](docs/assets/banner.svg)
+
 # Mini CIMP
 
 Mini Cloud Infrastructure Management Platform — a modular monolithic cloud control plane built with **FastAPI**, **PostgreSQL**, **SQLAlchemy 2.x**, **Alembic**, **Redis**, and **Celery**.
+
+## Live URLs
+- **Web Console**: https://mini-cimp.onrender.com
+- **API & Swagger UI**: https://mini-cimp-backend.onrender.com/docs
+- **ReDoc**: https://mini-cimp-backend.onrender.com/redoc
+- **Health Check**: https://mini-cimp-backend.onrender.com/api/v1/health
+
+## Demo
+
+![Mini CIMP Usage Demo](docs/assets/demo.gif)
+
+[Watch Full HD Demo Video (MP4)](docs/assets/demo.mp4)
 
 ## Features
 - **REST Control Plane**: Provision, list, inspect, start, stop, restart, and terminate simulated VM instances (`202 Accepted` async pattern).
