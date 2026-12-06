@@ -35,12 +35,16 @@ class Settings(BaseSettings):
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
     def normalize_database_url(cls, value: str) -> str:
-        """Normalize postgres:// or postgresql:// URLs to use psycopg3 driver."""
+        """Normalize postgres URLs to use the psycopg3 driver."""
         if isinstance(value, str):
-            if value.startswith("postgres://"):
-                return "postgresql+psycopg://" + value[len("postgres://") :]
-            if value.startswith("postgresql://"):
-                return "postgresql+psycopg://" + value[len("postgresql://") :]
+            cleaned = value.strip().strip('"').strip("'")
+            if cleaned.startswith("postgres://"):
+                return "postgresql+psycopg://" + cleaned[len("postgres://") :]
+            if cleaned.startswith("postgresql://"):
+                return "postgresql+psycopg://" + cleaned[len("postgresql://") :]
+            if cleaned.startswith("postgresql+psycopg2://"):
+                return "postgresql+psycopg://" + cleaned[len("postgresql+psycopg2://") :]
+            return cleaned
         return value
 
     @property

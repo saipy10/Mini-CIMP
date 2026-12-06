@@ -120,13 +120,17 @@ export default function App() {
     try {
       const h = await api.health();
       let detail = `status=${h.status}`;
+      let statusValue = "ok";
       try {
         const r = await api.ready();
         detail = `db=${r.database}, redis=${r.redis}`;
-      } catch {
-        detail = "health=ok (readiness degraded)";
+      } catch (readyErr) {
+        statusValue = "degraded";
+        detail = readyErr?.message
+          ? `DB unavailable: ${readyErr.message}`
+          : "health=ok (database readiness degraded)";
       }
-      setHealthState({ status: "ok", detail });
+      setHealthState({ status: statusValue, detail });
     } catch {
       setHealthState({ status: "offline", detail: "Backend unreachable" });
     }
@@ -180,7 +184,9 @@ export default function App() {
   }, [isAuthenticated, refreshHealthAndPlans, refreshLiveControlPlane]);
 
   useEffect(() => {
-    if (healthState.status !== "offline") return undefined;
+    if (healthState.status !== "offline" && healthState.status !== "degraded") {
+      return undefined;
+    }
     const retryTimer = setInterval(() => {
       refreshHealthAndPlans();
     }, 10000);

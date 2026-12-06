@@ -44,16 +44,18 @@ export default function TopNav({
   const healthDotClass =
     healthState.status === "ok"
       ? "dot-action"
-      : healthState.status === "checking"
+      : healthState.status === "checking" || healthState.status === "degraded"
         ? "dot-muted"
         : "dot-danger";
 
   const healthLabel =
     healthState.status === "ok"
       ? "API Online"
-      : healthState.status === "checking"
-        ? "Checking"
-        : "API Offline";
+      : healthState.status === "degraded"
+        ? "DB Offline"
+        : healthState.status === "checking"
+          ? "Checking"
+          : "API Offline";
 
   return (
     <header className="topbar">

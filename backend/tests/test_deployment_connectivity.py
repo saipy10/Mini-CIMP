@@ -2,8 +2,10 @@ import uuid
 from unittest.mock import MagicMock, patch
 
 from kombu.exceptions import OperationalError
+from sqlalchemy.exc import OperationalError as SQLAlchemyOperationalError
 
 from app.core.config import Settings
+from app.core.startup import run_startup_migrations
 from app.models.enums import InstanceStatus, JobOperation
 from app.models.instance import Instance
 from app.models.plan import Plan
@@ -21,6 +23,33 @@ def test_database_url_normalization() -> None:
 
     s3 = Settings(DATABASE_URL="postgresql+psycopg://user:pass@host:5432/db")
     assert s3.DATABASE_URL == "postgresql+psycopg://user:pass@host:5432/db"
+
+    s4 = Settings(DATABASE_URL='  "postgresql+psycopg2://user:p%40ss@host:5432/db"  ')
+    assert s4.DATABASE_URL == "postgresql+psycopg://user:p%40ss@host:5432/db"
+
+
+def test_startup_migrations_retries_and_recovers() -> None:
+    with (
+        patch("app.core.startup.command.upgrade") as mock_upgrade,
+        patch("app.core.startup.time.sleep") as mock_sleep,
+    ):
+        mock_upgrade.side_effect = [
+            SQLAlchemyOperationalError("stmt", {}, Exception("booting")),
+            None,
+        ]
+        assert run_startup_migrations(max_attempts=3, retry_delay_seconds=0.01) is True
+        assert mock_upgrade.call_count == 2
+        mock_sleep.assert_called_once()
+
+
+def test_startup_migrations_returns_false_when_db_unreachable() -> None:
+    with (
+        patch("app.core.startup.command.upgrade") as mock_upgrade,
+        patch("app.core.startup.time.sleep"),
+    ):
+        mock_upgrade.side_effect = SQLAlchemyOperationalError("stmt", {}, Exception("refused"))
+        assert run_startup_migrations(max_attempts=2, retry_delay_seconds=0.01) is False
+        assert mock_upgrade.call_count == 2
 
 
 def test_cors_origins_parsing() -> None:
