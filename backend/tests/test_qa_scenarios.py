@@ -1,6 +1,6 @@
 import asyncio
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import MagicMock, patch
 
 import httpx
@@ -27,7 +27,7 @@ def _make_user(user_id: uuid.UUID | None = None) -> User:
         hashed_password="hashed",
         role=UserRole.USER,
         is_active=True,
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
     )
 
 
@@ -43,7 +43,14 @@ def _request(method: str, path: str, **kwargs) -> httpx.Response:
 
 def test_create_instance_valid_returns_202() -> None:
     user = _make_user()
-    plan = Plan(id=uuid.uuid4(), name="standard-2", vcpu=2, ram_gb=4, disk_gb=50, price_per_hour=0.05)
+    plan = Plan(
+        id=uuid.uuid4(),
+        name="standard-2",
+        vcpu=2,
+        ram_gb=4,
+        disk_gb=50,
+        price_per_hour=0.05,
+    )
     db = MagicMock()
     db.execute.return_value.one.return_value = (0, 0, 0)
 
@@ -160,7 +167,14 @@ def test_simultaneous_start_stop_optimistic_lock_conflict() -> None:
 
 def test_database_failure_during_create_does_not_dispatch_task() -> None:
     user = _make_user()
-    plan = Plan(id=uuid.uuid4(), name="standard-2", vcpu=2, ram_gb=4, disk_gb=50, price_per_hour=0.05)
+    plan = Plan(
+        id=uuid.uuid4(),
+        name="standard-2",
+        vcpu=2,
+        ram_gb=4,
+        disk_gb=50,
+        price_per_hour=0.05,
+    )
     db = MagicMock()
     db.execute.return_value.one.return_value = (0, 0, 0)
     db.commit.side_effect = RuntimeError("postgres connection lost")

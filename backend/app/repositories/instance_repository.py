@@ -66,7 +66,8 @@ class InstanceRepository:
         result = self.db.execute(stmt)
         if result.rowcount == 0:
             raise OptimisticLockError(
-                f"Concurrent update detected for instance {instance.id} (version {instance.version})"
+                f"Concurrent update detected for instance {instance.id} "
+                f"(version {instance.version})"
             )
         self.db.refresh(instance)
         return instance

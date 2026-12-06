@@ -1,6 +1,6 @@
 import hashlib
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import bcrypt
@@ -23,7 +23,7 @@ def verify_password(password: str, hashed_password: str) -> bool:
 def create_access_token(subject: str, role: str, expires_delta: timedelta | None = None) -> str:
     """Create a signed JWT access token."""
     settings = get_settings()
-    expire = datetime.now(timezone.utc) + (
+    expire = datetime.now(UTC) + (
         expires_delta or timedelta(minutes=settings.JWT_EXPIRE_MINUTES)
     )
     payload: dict[str, Any] = {

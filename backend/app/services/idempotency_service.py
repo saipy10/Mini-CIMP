@@ -1,7 +1,7 @@
 import hashlib
 import json
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import HTTPException, status
@@ -33,10 +33,10 @@ class IdempotencyService:
         if record is None:
             return None
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         expires_at = record.expires_at
         if expires_at.tzinfo is None:
-            expires_at = expires_at.replace(tzinfo=timezone.utc)
+            expires_at = expires_at.replace(tzinfo=UTC)
         if expires_at < now:
             return None
 
@@ -61,7 +61,7 @@ class IdempotencyService:
             request_hash=request_hash,
             response_status=response_status,
             response_body=json.dumps(response_body, default=str),
-            expires_at=datetime.now(timezone.utc)
+            expires_at=datetime.now(UTC)
             + timedelta(hours=self.settings.IDEMPOTENCY_TTL_HOURS),
         )
         self.repo.create(record)

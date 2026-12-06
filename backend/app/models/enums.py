@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class InstanceStatus(str, Enum):
+class InstanceStatus(StrEnum):
     PENDING = "PENDING"
     PROVISIONING = "PROVISIONING"
     RUNNING = "RUNNING"
@@ -13,7 +13,7 @@ class InstanceStatus(str, Enum):
     FAILED = "FAILED"
 
 
-class JobOperation(str, Enum):
+class JobOperation(StrEnum):
     PROVISION = "PROVISION"
     START = "START"
     STOP = "STOP"
@@ -21,13 +21,13 @@ class JobOperation(str, Enum):
     TERMINATE = "TERMINATE"
 
 
-class JobStatus(str, Enum):
+class JobStatus(StrEnum):
     QUEUED = "QUEUED"
     RUNNING = "RUNNING"
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
 
 
-class UserRole(str, Enum):
+class UserRole(StrEnum):
     USER = "user"
     ADMIN = "admin"

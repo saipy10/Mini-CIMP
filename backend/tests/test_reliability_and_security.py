@@ -1,6 +1,6 @@
 import json
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -29,7 +29,7 @@ def test_idempotency_replay_and_conflict() -> None:
         request_hash=req_hash,
         response_status=202,
         response_body=json.dumps({"instance_id": "abc", "status": "PENDING"}),
-        expires_at=datetime.now(timezone.utc) + timedelta(hours=1),
+        expires_at=datetime.now(UTC) + timedelta(hours=1),
     )
     service.repo = MagicMock()
     service.repo.get.return_value = record
@@ -49,7 +49,14 @@ def test_quota_exceeded_raises_403() -> None:
     service = QuotaService(db)
     # Simulate user already having 5 instances (max is 5)
     db.execute.return_value.one.return_value = (5, 8, 16)
-    plan = Plan(id=uuid.uuid4(), name="standard-2", vcpu=2, ram_gb=4, disk_gb=50, price_per_hour=0.05)
+    plan = Plan(
+        id=uuid.uuid4(),
+        name="standard-2",
+        vcpu=2,
+        ram_gb=4,
+        disk_gb=50,
+        price_per_hour=0.05,
+    )
 
     with pytest.raises(HTTPException) as exc_info:
         service.check_quota(uuid.uuid4(), plan)
@@ -70,7 +77,13 @@ def test_rate_limit_exceeded_raises_429() -> None:
 
 def test_worker_retry_exponential_backoff() -> None:
     job_id = uuid.uuid4()
-    job = Job(id=job_id, instance_id=uuid.uuid4(), operation="PROVISION", status="QUEUED", retry_count=0)
+    job = Job(
+        id=job_id,
+        instance_id=uuid.uuid4(),
+        operation="PROVISION",
+        status="QUEUED",
+        retry_count=0,
+    )
     db = MagicMock()
     task = MagicMock()
     task.request.retries = 2

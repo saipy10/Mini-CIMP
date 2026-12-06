@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
 
@@ -20,7 +20,9 @@ def get_provider() -> ComputeProvider:
     return MockComputeProvider(delay_seconds=0.05, failure_rate=0.0)
 
 
-def _execute_provision(db: Session, instance_id: uuid.UUID, job_id: uuid.UUID, provider: ComputeProvider) -> None:
+def _execute_provision(
+    db: Session, instance_id: uuid.UUID, job_id: uuid.UUID, provider: ComputeProvider
+) -> None:
     instance_repo = InstanceRepository(db)
     job_repo = JobRepository(db)
     plan_repo = PlanRepository(db)
@@ -34,7 +36,7 @@ def _execute_provision(db: Session, instance_id: uuid.UUID, job_id: uuid.UUID, p
     if plan is None:
         job.status = JobStatus.FAILED
         job.error_message = "Associated plan not found"
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
         instance_repo.transition_status(instance, InstanceStatus.FAILED)
         db.commit()
         return
@@ -62,13 +64,13 @@ def _execute_provision(db: Session, instance_id: uuid.UUID, job_id: uuid.UUID, p
             ip_address=result.ip_address,
         )
         job.status = JobStatus.COMPLETED
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
         db.commit()
     except ProviderError as exc:
         instance_repo.transition_status(instance, InstanceStatus.FAILED)
         job.status = JobStatus.FAILED
         job.error_message = str(exc)
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
         db.commit()
         raise
 
@@ -107,13 +109,13 @@ def _execute_lifecycle(
 
         instance_repo.transition_status(instance, target_status)
         job.status = JobStatus.COMPLETED
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
         db.commit()
     except ProviderError as exc:
         instance_repo.transition_status(instance, InstanceStatus.FAILED)
         job.status = JobStatus.FAILED
         job.error_message = str(exc)
-        job.completed_at = datetime.now(timezone.utc)
+        job.completed_at = datetime.now(UTC)
         db.commit()
         raise
 
